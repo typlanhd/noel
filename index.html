@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quà Noel tuyết rơi</title>
+<meta name="claude:search" content="Trang web quà tặng Noel tương tác dành cho điện thoại và máy tính bảng. Mở đầu là cây thông hạt sáng xanh trên nền đen, sau đó là ngôi làng tuyết với hộp quà, bánh gừng sticker, lá thư viết tay và thiên hà ảnh 3D bay lơ lửng. Có nhạc nền, phụ đề và bảng tùy chỉnh tên, thư, ảnh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Montserrat:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- Khóa mật khẩu: thẻ kính xanh viền tuyết và nhành ô rô, ảnh bên trái -->
+  <section id="lock" class="scene on">
+    <canvas id="lockSnow"></canvas>
+    <div class="g-moon"></div>
+    <div class="lock-card" id="lockCard">
+      <i class="snowcap"></i>
+      <svg class="holly h1" viewBox="0 0 100 80" aria-hidden="true"><g><path d="M6 46C10 22 36 12 56 28 48 46 24 56 6 46Z" fill="#2c8a4b"/><path d="M6 46C22 38 38 32 56 28" stroke="#1d6636" stroke-width="2" fill="none"/><path d="M94 46C90 22 64 12 44 28 52 46 76 56 94 46Z" fill="#37a05a"/><path d="M94 46C78 38 62 32 44 28" stroke="#1d6636" stroke-width="2" fill="none"/><path d="M32 70C30 52 40 40 50 34 56 48 52 64 32 70Z" fill="#2c8a4b"/><circle cx="48" cy="40" r="7" fill="#d7263d"/><circle cx="58" cy="46" r="6.5" fill="#e23a4f"/><circle cx="42" cy="50" r="6" fill="#c81f36"/><circle cx="46" cy="38" r="2" fill="#fff" opacity=".7"/></g></svg>
+      <svg class="holly h2" viewBox="0 0 100 80" aria-hidden="true"><g><path d="M6 46C10 22 36 12 56 28 48 46 24 56 6 46Z" fill="#2c8a4b"/><path d="M6 46C22 38 38 32 56 28" stroke="#1d6636" stroke-width="2" fill="none"/><path d="M94 46C90 22 64 12 44 28 52 46 76 56 94 46Z" fill="#37a05a"/><path d="M94 46C78 38 62 32 44 28" stroke="#1d6636" stroke-width="2" fill="none"/><path d="M32 70C30 52 40 40 50 34 56 48 52 64 32 70Z" fill="#2c8a4b"/><circle cx="48" cy="40" r="7" fill="#d7263d"/><circle cx="58" cy="46" r="6.5" fill="#e23a4f"/><circle cx="42" cy="50" r="6" fill="#c81f36"/><circle cx="46" cy="38" r="2" fill="#fff" opacity=".7"/></g></svg>
+      <div class="lock-photo" id="lockPhoto"><span id="lockPic"></span></div>
+      <div class="lock-side">
+        <h2 class="lock-title">Nhập pass nha</h2>
+        <div class="lock-flakes" id="lockFlakes" aria-hidden="true"><b><svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 4L12 6.5 14.5 4M9.5 20L12 17.5 14.5 20M3 9.8l3.2.2-.9 3M21 9.8l-3.2.2.9 3M3 14.2l3.2-.2-.9-3M21 14.2l-3.2-.2.9-3"/></g></svg></b><b><svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 4L12 6.5 14.5 4M9.5 20L12 17.5 14.5 20M3 9.8l3.2.2-.9 3M21 9.8l-3.2.2.9 3M3 14.2l3.2-.2-.9-3M21 14.2l-3.2-.2.9-3"/></g></svg></b><b><svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 4L12 6.5 14.5 4M9.5 20L12 17.5 14.5 20M3 9.8l3.2.2-.9 3M21 9.8l-3.2.2.9 3M3 14.2l3.2-.2-.9-3M21 14.2l-3.2-.2.9-3"/></g></svg></b><b><svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 4L12 6.5 14.5 4M9.5 20L12 17.5 14.5 20M3 9.8l3.2.2-.9 3M21 9.8l-3.2.2.9 3M3 14.2l3.2-.2-.9-3M21 14.2l-3.2-.2.9-3"/></g></svg></b></div>
+        <div class="lock-pad" id="lockPad"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Màn chào của ông già Noel -->
+  <section id="gate" class="scene">
+    <canvas id="gateSnow"></canvas>
+    <div class="g-moon"></div>
+    <div class="g-wrap">
+      <div class="g-bubble">
+        <p class="g-hi">Ồ hô hô, chào <b id="gName"></b>!</p>
+        <p class="g-big">Noel đến rồi đây</p>
+        <button id="gateBtn" class="gate-btn" type="button">Đi cùng ông <span aria-hidden="true">→</span></button>
+      </div>
+      <svg class="g-santa" viewBox="0 0 90 120" aria-hidden="true">
+        <ellipse cx="45" cy="114" rx="26" ry="4" fill="rgba(0,30,90,.25)"/>
+        <rect x="26" y="98" width="14" height="14" rx="5" fill="#2a2f4a"/><rect x="50" y="98" width="14" height="14" rx="5" fill="#2a2f4a"/>
+        <path d="M24 60C24 52 66 52 66 60L70 102H20Z" fill="#d9262e"/>
+        <rect x="20" y="82" width="50" height="8" fill="#2a2f4a"/><rect x="40" y="81" width="10" height="10" rx="2" fill="#f5c542"/>
+        <path d="M20 98h50v6H20z" fill="#fff"/><path d="M42 58h6v40h-6z" fill="#fff"/>
+        <path d="M66 62C78 56 82 44 78 36" stroke="#d9262e" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="78" cy="33" r="6" fill="#f3cdb0"/>
+        <circle cx="45" cy="38" r="17" fill="#f3cdb0"/>
+        <path d="M28 40C26 58 38 66 45 66S64 58 62 40C56 48 34 48 28 40Z" fill="#fff"/>
+        <circle cx="39" cy="38" r="2" fill="#2a2f4a"/><circle cx="51" cy="38" r="2" fill="#2a2f4a"/><circle cx="45" cy="43" r="3.4" fill="#ef9a8c"/>
+        <path d="M27 32C27 12 63 12 63 32Z" fill="#d9262e"/><rect x="25" y="28" width="40" height="9" rx="4.5" fill="#fff"/><circle cx="66" cy="14" r="6" fill="#fff"/>
+      </svg>
+    </div>
+    <p class="g-cap">Một món quà Noel đang chờ bạn</p>
+  </section>
+
+  <!-- Cảnh 1: cây thông hạt sáng -->
+  <section id="intro" class="scene">
+    <canvas id="introCanvas"></canvas>
+    <div id="flash"></div>
+    <button id="skipBtn" class="pill" type="button">Bỏ qua</button>
+  </section>
+
+  <!-- Cảnh 2: ngôi làng tuyết -->
+  <section id="village" class="scene">
+    <div class="stars" id="stars"></div>
+    <div class="horizon"></div>
+    <svg class="comet" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="cometG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+      <path d="M-10 180Q190 150 410 38" fill="none" stroke="url(#cometG)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M40 176Q220 146 400 66" fill="none" stroke="url(#cometG)" stroke-width="1" stroke-linecap="round"/>
+    </svg>
+    <div class="moon"></div>
+    <div class="clouds" id="clouds"></div>
+    <canvas id="fx" class="fx"></canvas>
+    <div class="sleigh-wrap" aria-hidden="true"><div class="sleigh" id="sleigh"></div></div>
+    <header class="title"><b>Noel</b></header>
+    <div class="town"><canvas id="town3d"></canvas><svg id="townSvg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
+    <canvas id="villageSnow"></canvas>
+    <div class="shade"></div>
+
+    <!-- hộp quà -->
+    <div id="giftPanel" class="panel gift-sky">
+      <div class="giftwrap" id="giftWrap" role="button" tabindex="0" aria-label="Chạm để mở hộp quà">
+        <div class="rays"></div><div class="glow"></div><i class="orb"></i><i class="orb o2"></i><i class="orb o3"></i>
+        <div class="santa" id="santa">
+          <svg viewBox="0 0 80 80" width="74" height="74" aria-hidden="true">
+            <circle cx="40" cy="48" r="20" fill="#ffd9c0"/>
+            <path d="M16 48q0 24 24 24t24-24q-6 12-24 12T16 48z" fill="#fff"/>
+            <path d="M18 36q2-28 22-28 14 0 18 18 2 6 4 10H18z" fill="#d8322f"/>
+            <rect x="14" y="32" width="52" height="11" rx="5.5" fill="#fff"/>
+            <circle cx="66" cy="12" r="6" fill="#fff"/>
+            <circle cx="32" cy="50" r="2" fill="#27334d"/><circle cx="48" cy="50" r="2" fill="#27334d"/>
+            <circle cx="40" cy="55" r="3.2" fill="#f08a80"/>
+          </svg>
+        </div>
+        <div class="box" id="box">
+          <div class="face f1"><i class="rb v"></i></div>
+          <div class="face f2"></div><div class="face f3"></div><div class="face f4"></div>
+          <div class="face f6"></div>
+          <div class="lid" id="lid">
+            <div class="lf lf1"></div><div class="lf lf2"></div><div class="lf lf3"></div><div class="lf lf4"></div>
+            <div class="lf lft"><i class="rb v"></i><i class="rb h"></i></div>
+            <div class="bow"></div>
+          </div>
+        </div>
+      </div>
+      <p class="hint" id="giftHint">Chạm vào hộp quà để mở</p>
+    </div>
+
+    <!-- hai thẻ: bánh gừng và thư -->
+    <div id="cardsPanel" class="panel cards">
+      <article class="card glass" id="cardCookie">
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 1l3 7.5 8 .6-6.1 5.2 2 7.9L12 18l-6.9 4.2 2-7.9L1 9.1l8-.6z" fill="#f4c56a"/></svg>
+        <div class="mini" id="miniCookie"></div>
+        <button class="cbtn" id="openCookie" type="button">Xem bánh ›</button>
+      </article>
+      <article class="card glass" id="cardLetter">
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 1l3 7.5 8 .6-6.1 5.2 2 7.9L12 18l-6.9 4.2 2-7.9L1 9.1l8-.6z" fill="#f4c56a"/></svg>
+        <svg class="mini env" viewBox="0 0 160 120" aria-hidden="true">
+          <rect x="8" y="22" width="144" height="92" rx="8" fill="#f6ead6" stroke="#d9c3a0"/>
+          <path d="M8 28l72 52 72-52" fill="none" stroke="#d9c3a0" stroke-width="2"/>
+          <path d="M8 30l72 54 72-54v-2a8 8 0 0 0-8-6H16a8 8 0 0 0-8 6z" fill="#fbf3e4" stroke="#d9c3a0"/>
+          <circle cx="80" cy="64" r="15" fill="#3a78d8" stroke="#fff" stroke-width="2"/>
+          <path d="M80 54v20M71.3 59l17.4 10M71.3 69l17.4-10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <button class="cbtn" id="openLetter" type="button">Mở thư ›</button>
+      </article>
+    </div>
+
+    <!-- xem bánh gừng -->
+    <div id="viewCookie" class="view">
+      <div class="vname" id="vName"></div>
+      <div class="vsticker" id="vSticker"></div>
+      <p class="vhint" id="faceHint">Chèn ảnh chân dung để đặt khuôn mặt thật vào đầu bánh quy</p>
+      <div class="vrow">
+        <button class="cbtn big" id="pickFace" type="button">Chèn khuôn mặt</button>
+        <button class="cbtn big alt" id="saveSticker" type="button">Lưu sticker PNG</button>
+      </div>
+      <button class="pill dark" id="clearFace" type="button" hidden>Bỏ ảnh mặt</button>
+      <input id="faceFile" type="file" accept="image/*" hidden>
+    </div>
+
+    <!-- xem thư -->
+    <div id="viewLetter" class="view">
+      <button class="pill showall" id="showAll" type="button">Hiện hết thư</button>
+      <div class="paper"><div class="paper-bg"></div><div class="txt" id="letterTxt"></div></div>
+      <button id="toGalaxy" class="cbtn big openbtn" type="button">Mở quà</button>
+    </div>
+
+    <button id="closeBtn" class="round x" type="button" aria-label="Đóng">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+  </section>
+
+  <!-- Cảnh 3: thiên hà ảnh 3D -->
+  <section id="galaxy" class="scene">
+    <div class="neb n1"></div><div class="neb n2"></div><div class="neb n3"></div>
+    <canvas id="warp"></canvas>
+    <div class="stage3d" id="stage3d"><div class="world" id="world"></div></div>
+    <button id="addPhotos" class="pill galaxy-add" type="button">+ Thêm ảnh</button>
+    <input id="gFiles" type="file" accept="image/*" multiple hidden>
+    <p class="gempty" id="gEmpty" hidden>Chưa có ảnh nào.<br>Bấm “+ Thêm ảnh” để chọn ảnh của bạn.</p>
+    <p class="drag-hint" id="dragHint">Kéo để xoay, cuộn hoặc chụm hai ngón để bay xa hơn</p>
+    <button id="galaxyClose" class="round x" type="button" aria-label="Quay lại làng tuyết">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+  </section>
+
+  <div id="gToast" class="gtoast" role="status"></div>
+  <div id="pv" class="pv" hidden>
+    <div class="pv-bg"></div>
+    <img id="pvImg" alt="Ảnh phóng to" draggable="false">
+    <button id="pvClose" class="round x" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <button id="pvPrev" class="pv-nav l" type="button" aria-label="Ảnh trước">‹</button>
+    <button id="pvNext" class="pv-nav r" type="button" aria-label="Ảnh sau">›</button>
+    <div class="pv-bar"><span id="pvCount"></span><button id="pvDel" type="button">Xóa ảnh</button></div>
+  </div>
+
+  <p id="caption" aria-live="polite"></p>
+
+  <div class="tools">
+    <button id="muteBtn" class="round sm" type="button" aria-label="Bật hoặc tắt nhạc">
+      <svg viewBox="0 0 24 24" id="icoOn"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 24 24" id="icoOff" hidden><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="setBtn" class="round sm" type="button" aria-label="Tùy chỉnh nội dung">
+      <svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <!-- Bảng tùy chỉnh -->
+  <div id="settings" class="modal" hidden>
+    <form id="setForm" class="sheet" autocomplete="off">
+      <h2>Tùy chỉnh món quà</h2>
+      <label for="fName">Tên người nhận</label>
+      <input id="fName" type="text" maxlength="30">
+      <label for="fLetter">Nội dung thư (dùng {name} để chèn tên)</label>
+      <textarea id="fLetter" rows="7"></textarea>
+      <label for="fCapIntro">Phụ đề cảnh cây thông (mỗi dòng một câu)</label>
+      <textarea id="fCapIntro" rows="3"></textarea>
+      <label for="fCapVillage">Phụ đề cảnh ngôi làng</label>
+      <textarea id="fCapVillage" rows="3"></textarea>
+      <label for="fCapGalaxy">Phụ đề cảnh thiên hà</label>
+      <textarea id="fCapGalaxy" rows="3"></textarea>
+      <label for="fWords">Chữ phát sáng bay trong thiên hà</label>
+      <textarea id="fWords" rows="3"></textarea>
+      <label for="fPhotos">Thêm ảnh cho thiên hà (chọn nhiều ảnh, ảnh mờ tự được làm nét)</label>
+      <input id="fPhotos" type="file" accept="image/*" multiple>
+      <label for="fMusic">Nhạc nền riêng (mp3, tùy chọn)</label>
+      <input id="fMusic" type="file" accept="audio/*">
+      <p class="note">Mọi thứ đang để trống để bạn tự thiết lập. Bấm “Lưu và xem lại” để lưu và chia sẻ chữ, ảnh, nhạc qua link (người xem cần đăng nhập claude.ai). Bấm “Bỏ lưu” để xóa hết, ai mở link cũng thấy trống.</p>
+      <div class="row">
+        <button type="submit" class="cbtn big" id="fSave">Lưu và xem lại</button>
+        <button type="button" class="pill dark" id="fReset">Bỏ lưu</button>
+        <button type="button" class="pill dark" id="fCancel">Đóng</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="faceEd" class="modal" hidden>
+    <div class="sheet fe">
+      <h2>Căn khuôn mặt</h2>
+      <canvas id="feCanvas" width="640" height="640"></canvas>
+      <label for="feZoom">Phóng to</label>
+      <input id="feZoom" type="range" min="100" max="400" value="100">
+      <label for="feRot">Xoay</label>
+      <input id="feRot" type="range" min="-30" max="30" value="0">
+      <p class="note">Kéo ảnh để dời, cuộn chuột hoặc chụm hai ngón để phóng to. Đặt khuôn mặt vào giữa khung tròn.</p>
+      <div class="row">
+        <button type="button" class="cbtn big" id="feOk">Dùng ảnh này</button>
+        <button type="button" class="pill dark" id="feCancel">Huỷ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="modal" hidden>
+    <div class="sheet lb">
+      <img id="lbImg" alt="Sticker bánh gừng">
+      <p class="note">Nhấn giữ ảnh (hoặc bấm chuột phải) rồi chọn lưu ảnh về máy.</p>
+      <div class="row">
+        <button type="button" class="pill dark" id="lbClose">Đóng</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+</svg>
+<script src="util.js"></script>
+<script src="intro.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="town.js"></script>
+<script src="town3d.js"></script>
+<script src="galaxy.js"></script>
+<script src="photos.js"></script>
+<script src="face.js"></script>
+<script src="lock.js"></script>
+<script src="share.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
