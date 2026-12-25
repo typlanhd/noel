@@ -73,7 +73,7 @@ const Galaxy = {
 
   build() {
     this.measure(); this.world.innerHTML = ''; this.items = [];
-    const src = photos, u = this.u; $('#gEmpty').hidden = !!photos.length;
+    const src = photos, u = this.u; $('#gEmpty').hidden = !!photos.length || Gift.view;
     const add = (el, extra) => {
       const p = this.ring(); this.world.appendChild(el);
       this.items.push({ el, x: p.x, y: p.y, z0: -rnd(0, this.D), tilt: -Math.cos(p.a) * rnd(10, 34), tiltX: Math.sin(p.a) * rnd(6, 20), ph: rnd(0, 6.283), blur: 0, ...extra });

@@ -1,0 +1,28 @@
+QUÀ NOEL TUYẾT RƠI - CÁCH LÀM QUÀ RIÊNG CHO TỪNG NGƯỜI
+(Mật khẩu mở quà: 2512)
+
+A. LÀM QUÀ
+1. Giải nén, mở index.html bằng Chrome hoặc Edge trên máy tính. Đây là "xưởng quà" của bạn.
+2. Nhập 2512, bấm "Đi cùng ông", bấm biểu tượng cây bút ở góc phải trên.
+3. Điền tên, thư, phụ đề, chữ bay; chọn ảnh và nhạc.
+4. (Tùy chọn) Mở thẻ bánh gừng, bấm "Chèn khuôn mặt".
+5. Bấm "Lưu và xem lại" để xem thử.
+6. Mở lại cây bút, bấm "Tạo gói quà để gửi". Máy tải về file qua-noel-<ten>.zip.
+
+B. LẤY LINK GỬI BẠN
+1. Vào https://app.netlify.com/drop
+2. Kéo file zip vào khung (nếu không nhận, giải nén rồi kéo cả thư mục).
+3. Đăng ký tài khoản miễn phí và nhận (claim) site để link không bị xóa.
+4. Có thể đổi tên cho đẹp trong phần cài đặt tên site, rồi gửi link.
+
+C. LÀM QUÀ CHO NGƯỜI KHÁC
+1. Trong xưởng, mở cây bút, bấm "Xóa hết để làm quà mới".
+2. Làm lại từ bước A3.
+3. Chọn một trong hai:
+   - Giữ link của bạn A: kéo zip của bạn B vào Netlify Drop để tạo SITE MỚI (nên dùng).
+   - Dùng lại một link: vào site cũ > Deploys, kéo zip mới vào. Lúc này bạn A mở link sẽ thấy quà của bạn B.
+
+LƯU Ý
+- Ai có link đều tải được ảnh. Mật khẩu 2512 chỉ để trang trí, không bảo mật.
+- Bản nháp nằm trong trình duyệt của bạn. Nên giữ lại các file zip đã tạo.
+- Chỉ gửi link Netlify cho bạn bè; đừng gửi file index.html trong xưởng (họ sẽ thấy trống).

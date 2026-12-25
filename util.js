@@ -21,18 +21,21 @@ const DEFAULTS = {
 };
 const KEY = 'xmas-web-v3';
 function loadSettings() {
+  /* gói quà: luôn dùng nội dung đóng kèm, không đọc bộ nhớ của người nhận */
+  const g = window.GIFT;
+  if (g) return { name: g.name || '', letter: g.letter || '', cap: { ...DEFAULTS.cap, ...(g.cap || {}) }, words: g.words || [] };
   try {
     const raw = JSON.parse((localStorage.getItem(KEY) || 'null') && localStorage.getItem(KEY).replace(/giáng sinh/gi, 'Noel'));
     if (raw) { if (Array.isArray(raw.words)) raw.words = raw.words.map(w => /merry\s*christmas/i.test(w) ? 'Noel' : w); return { ...DEFAULTS, ...raw, cap: { ...DEFAULTS.cap, ...(raw.cap || {}) } }; }
   } catch (e) {}
   return JSON.parse(JSON.stringify(DEFAULTS));
 }
-function saveSettings() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function saveSettings() { if (window.GIFT) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 let S = loadSettings();
 let photos = [];      // dataURL ảnh thiên hà
 let avatar = null;    // dataURL khuôn mặt đặt trên bánh gừng (được nhớ trong trình duyệt)
-try { avatar = localStorage.getItem('xmas-web-avatar') || null; } catch (e) {}
-function saveAvatar() { try { avatar ? localStorage.setItem('xmas-web-avatar', avatar) : localStorage.removeItem('xmas-web-avatar'); } catch (e) {} }
+try { avatar = window.GIFT ? window.GIFT.avatar : localStorage.getItem('xmas-web-avatar') || null; } catch (e) {}
+function saveAvatar() { if (window.GIFT) return; try { avatar ? localStorage.setItem('xmas-web-avatar', avatar) : localStorage.removeItem('xmas-web-avatar'); } catch (e) {} }
 const shortName = n => (n || '').trim().split(/\s+/).pop();
 const fill = s => s.replace(/\{name\}/g, S.name || '').replace(/\{short\}/g, S.name ? shortName(S.name) : '');
 
@@ -143,12 +146,13 @@ const Music = {
     if (this.audio) this.audio.muted = !v;
     if (this.ctx) this.master.gain.linearRampToValueAtTime(v ? .9 : 0, this.ctx.currentTime + .4);
   },
-  useFile(url) {
+  useFile(url, autoplay = true) {
     clearInterval(this.timer); this.synthOn = false;
     if (this.master) this.master.gain.value = 0;
     if (this.audio) this.audio.pause();
     this.audio = new Audio(url); this.audio.loop = true; this.audio.muted = !this.on;
-    this.audio.play().catch(() => {}); this.show();
+    if (autoplay) this.audio.play().catch(() => {});
+    this.show();
   },
   clear() { if (this.audio) { this.audio.pause(); this.audio = null; } this.blob = null; this.name = ''; this.show(); },
   show() { const b = document.getElementById('muteBtn'); if (b) b.style.display = this.audio ? '' : 'none'; }

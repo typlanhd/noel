@@ -91,13 +91,17 @@ const PhotoStore = {
       r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
     });
   },
-  async save(arr) { try { const db = await this.open(); db.transaction('kv', 'readwrite').objectStore('kv').put(arr, 'photos'); } catch (e) {} },
-  async load() {
+  async put(key, val) { if (window.GIFT) return; try { const db = await this.open(); db.transaction('kv', 'readwrite').objectStore('kv').put(val, key); } catch (e) {} },
+  async get(key) {
     try {
       const db = await this.open();
-      return await new Promise(res => { const q = db.transaction('kv').objectStore('kv').get('photos'); q.onsuccess = () => res(q.result || []); q.onerror = () => res([]); });
-    } catch (e) { return []; }
-  }
+      return await new Promise(res => { const q = db.transaction('kv').objectStore('kv').get(key); q.onsuccess = () => res(q.result); q.onerror = () => res(null); });
+    } catch (e) { return null; }
+  },
+  save(arr) { return this.put('photos', arr); },
+  saveMusic(blob, name) { return this.put('music', blob ? { blob, name } : null); },
+  loadMusic() { return this.get('music'); },
+  async load() { return (await this.get('photos')) || []; }
 };
 
 /* ---------- thông báo nhỏ ---------- */

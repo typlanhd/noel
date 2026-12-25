@@ -209,12 +209,15 @@
       <textarea id="fWords" rows="3"></textarea>
       <label for="fPhotos">Thêm ảnh cho thiên hà (chọn nhiều ảnh, ảnh mờ tự được làm nét)</label>
       <input id="fPhotos" type="file" accept="image/*" multiple>
+      <div class="thumbs" id="thumbs"></div>
       <label for="fMusic">Nhạc nền riêng (mp3, tùy chọn)</label>
       <input id="fMusic" type="file" accept="audio/*">
-      <p class="note">Mọi thứ đang để trống để bạn tự thiết lập. Bấm “Lưu và xem lại” để lưu và chia sẻ chữ, ảnh, nhạc qua link (người xem cần đăng nhập claude.ai). Bấm “Bỏ lưu” để xóa hết, ai mở link cũng thấy trống.</p>
+      <div class="music-now" id="musicNow" hidden><span id="musicName"></span><button type="button" class="pill dark" id="fNoMusic">Bỏ nhạc</button></div>
+      <p class="note">“Lưu và xem lại” chỉ lưu bản nháp trên máy bạn. Muốn gửi cho ai, bấm “Tạo gói quà để gửi”, rồi đưa file zip lên app.netlify.com/drop để lấy link.</p>
       <div class="row">
         <button type="submit" class="cbtn big" id="fSave">Lưu và xem lại</button>
-        <button type="button" class="pill dark" id="fReset">Bỏ lưu</button>
+        <button type="button" class="cbtn big alt" id="fExport">Tạo gói quà để gửi</button>
+        <button type="button" class="pill dark" id="fReset">Xóa hết để làm quà mới</button>
         <button type="button" class="pill dark" id="fCancel">Đóng</button>
       </div>
     </form>
@@ -250,6 +253,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
 </svg>
+<script src="gift/data.js"></script>
 <script src="util.js"></script>
 <script src="intro.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -259,7 +263,7 @@
 <script src="photos.js"></script>
 <script src="face.js"></script>
 <script src="lock.js"></script>
-<script src="share.js"></script>
+<script src="gift.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
